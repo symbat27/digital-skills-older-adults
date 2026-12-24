@@ -1,9 +1,21 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { Button } from '../../shared/components/button/button';
+import { FormField } from '../../shared/components/form-field/form-field';
 
 @Component({
-  imports: [],
   selector: 'app-login',
-  styleUrl: './login.css',
+  imports: [RouterLink, Button, FormField],
   templateUrl: './login.html',
+  styleUrl: './login.css'
 })
-export class Login {}
+export class Login {
+  previewMessage = signal('');
+
+  previewSignIn(event: Event): void {
+    event.preventDefault();
+    this.previewMessage.set(
+      'Sign-in will be available after backend integration.'
+    );
+  }
+}

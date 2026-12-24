@@ -1,1 +1,66 @@
-<p>login works!</p>
+<h1>Sign in</h1>
+
+<p class="page-description">
+  Continue where you left off.
+</p>
+
+<section class="surface-card auth-card">
+  <h2>Welcome back</h2>
+
+  <form (submit)="previewSignIn($event)">
+
+    <div class="form-fields">
+
+      <app-form-field
+        label="Email address"
+        fieldId="login-email">
+
+        <input
+          class="form-input"
+          id="login-email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          placeholder="example@email.com"
+          required />
+
+      </app-form-field>
+
+      <app-form-field
+        label="Password"
+        fieldId="login-password">
+
+        <input
+          class="form-input"
+          id="login-password"
+          name="password"
+          type="password"
+          autocomplete="current-password"
+          placeholder="Enter your password"
+          required />
+
+      </app-form-field>
+
+    </div>
+
+    <div class="auth-actions">
+
+      <button appButton type="submit" class="submit-button">
+        Sign in
+      </button>
+
+      @if (previewMessage()) {
+        <p class="preview-message" role="status">
+          {{ previewMessage() }}
+        </p>
+      }
+
+      <p class="auth-link">
+        New here?
+        <a routerLink="/register">Create an account</a>
+      </p>
+
+    </div>
+
+  </form>
+</section>
