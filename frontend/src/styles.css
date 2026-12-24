@@ -1,1 +1,167 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --color-primary: #175866;
+  --color-primary-hover: #104550;
+  --color-secondary: #e2efe7;
+  --color-background: #f5f7f4;
+  --color-surface: #ffffff;
+  --color-text: #243447;
+  --color-muted: #52656a;
+  --color-border: #dce3df;
+  --color-success: #206b53;
+  --color-error: #b42318;
+
+  --radius-small: 12px;
+  --radius-large: 20px;
+  --control-height: 58px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  color: var(--color-text);
+  background-color: var(--color-background);
+}
+
+h1, h2, h3 {
+  margin-top: 0;
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: clamp(1.875rem, 3vw, 2.5rem);
+  color: #193847;
+  margin-bottom: 8px;
+}
+
+h2 {
+  font-size: 1.875rem;
+}
+
+h3 {
+  font-size: 1.5rem;
+}
+
+p {
+  margin-top: 0;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+a {
+  color: var(--color-primary);
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+.page-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 28px clamp(16px, 4.45vw, 64px) 48px;
+}
+
+.page-description {
+  color: var(--color-muted);
+  margin-bottom: 32px;
+}
+
+.surface-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  padding: clamp(20px, 3vw, 40px);
+}
+
+@media (max-width: 600px) {
+  body {
+    font-size: 1.125rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+  }
+}
+
+.form-input {
+  display: block;
+  width: 100%;
+  min-height: 62px;
+  padding: 16px 20px;
+  border: 1px solid #788b88;
+  border-radius: var(--radius-small);
+  background-color: #f5f7f7;
+  color: var(--color-text);
+  font-size: 1.125rem;
+}
+
+.form-input::placeholder {
+  color: var(--color-muted);
+  opacity: 1;
+}
+
+.form-input:focus {
+  border-color: var(--color-primary);
+}
+
+.form-input[aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+
+.auth-card {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 48px);
+}
+
+.auth-card h2 {
+  margin-bottom: 16px;
+}
+
+.form-fields {
+  display: grid;
+  gap: 16px;
+}
+
+.auth-actions {
+  margin-top: 48px;
+}
+
+.submit-button {
+  width: 100%;
+}
+
+.auth-link {
+  text-align: center;
+  font-size: 1.125rem;
+  margin: 14px 0 0;
+}
+
+.preview-message {
+  margin: 16px 0 0;
+  font-size: 1rem;
+  color: var(--color-muted);
+  text-align: center;
+}

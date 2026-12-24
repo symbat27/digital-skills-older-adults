@@ -1,0 +1,17 @@
+<div class="form-field">
+
+  <label [attr.for]="fieldId()">
+    {{ label() }}
+  </label>
+
+  <ng-content />
+
+  @if (error()) {
+    <p class="field-error"
+       [id]="fieldId() + '-error'"
+       role="alert">
+      {{ error() }}
+    </p>
+  }
+
+</div>

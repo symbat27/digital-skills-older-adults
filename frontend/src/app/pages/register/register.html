@@ -1,1 +1,81 @@
-<p>register works!</p>
+<h1>Create your account</h1>
+
+<p class="page-description">
+  Start learning digital skills at your own pace.
+</p>
+
+<section class="surface-card auth-card">
+  <h2>Welcome to EasySteps</h2>
+
+  <form (submit)="previewRegister($event)">
+
+    <div class="form-fields">
+
+      <app-form-field
+        label="Full name"
+        fieldId="register-name">
+
+        <input
+          class="form-input"
+          id="register-name"
+          name="fullName"
+          type="text"
+          autocomplete="name"
+          placeholder="Enter your name"
+          required />
+
+      </app-form-field>
+
+      <app-form-field
+        label="Email address"
+        fieldId="register-email">
+
+        <input
+          class="form-input"
+          id="register-email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          placeholder="example@email.com"
+          required />
+
+      </app-form-field>
+
+      <app-form-field
+        label="Password"
+        fieldId="register-password">
+
+        <input
+          class="form-input"
+          id="register-password"
+          name="password"
+          type="password"
+          autocomplete="new-password"
+          placeholder="Create a password"
+          required />
+
+      </app-form-field>
+
+    </div>
+
+    <div class="auth-actions">
+
+      <button appButton type="submit" class="submit-button">
+        Create account
+      </button>
+
+      @if (previewMessage()) {
+        <p class="preview-message" role="status">
+          {{ previewMessage() }}
+        </p>
+      }
+
+      <p class="auth-link">
+        Already have an account?
+        <a routerLink="/login">Sign in</a>
+      </p>
+
+    </div>
+
+  </form>
+</section>

@@ -10,37 +10,24 @@ describe('Application routing', () => {
     }).compileComponents();
   });
 
-  it('should open the login page', async () => {
-    const harness = await RouterTestingHarness.create();
-    await harness.navigateByUrl('/login');
+  const pages = [
+    ['/login', 'Welcome back'],
+    ['/register', 'Welcome to EasySteps'],
+    ['/assessment', 'assessment works!'],
+    ['/dashboard', 'dashboard works!'],
+    ['/lessons', 'lessons works!'],
+    ['/progress', 'progress works!']
+  ];
 
-    expect(harness.routeNativeElement?.textContent)
-      .toContain('login works!');
-  });
+  for (const [path, expectedText] of pages) {
+    it(`should open ${path}`, async () => {
+      const harness = await RouterTestingHarness.create();
+      await harness.navigateByUrl(path);
 
-  it('should open the registration page', async () => {
-    const harness = await RouterTestingHarness.create();
-    await harness.navigateByUrl('/register');
-
-    expect(harness.routeNativeElement?.textContent)
-      .toContain('register works!');
-  });
-
-  it('should open the assessment page', async () => {
-    const harness = await RouterTestingHarness.create();
-    await harness.navigateByUrl('/assessment');
-
-    expect(harness.routeNativeElement?.textContent)
-      .toContain('assessment works!');
-  });
-
-  it('should open the dashboard page', async () => {
-    const harness = await RouterTestingHarness.create();
-    await harness.navigateByUrl('/dashboard');
-
-    expect(harness.routeNativeElement?.textContent)
-      .toContain('dashboard works!');
-  });
+      expect(harness.routeNativeElement?.textContent)
+        .toContain(expectedText);
+    });
+  }
 
   it('should redirect the root path to login', async () => {
     const harness = await RouterTestingHarness.create();
