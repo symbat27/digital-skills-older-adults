@@ -53,3 +53,11 @@ npm run dev
 The assessments table references users through a foreign key.
 
 The .env file must never be committed to GitHub.
+## JWT Authentication
+
+Generate a secure JWT secret using:
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+
+Set JWT_SECRET in your local .env file to the generated value.
+
+Run authentication tests with npm test.
