@@ -61,3 +61,27 @@ node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 Set JWT_SECRET in your local .env file to the generated value.
 
 Run authentication tests with npm test.
+
+## Assessment and Recommendations
+
+Apply the assessment database migration:
+
+docker cp database/assessment.sql dsoa-postgres:/tmp/assessment.sql
+docker exec dsoa-postgres psql -v ON_ERROR_STOP=1 -U dsoa_user -d digital_skills -f /tmp/assessment.sql
+
+Endpoints:
+- GET /api/assessments/questions
+- POST /api/assessments
+
+Both endpoints require JWT Bearer authentication.
+
+Skill levels:
+- Beginner: 0-1 correct answers
+- Intermediate: 2-3 correct answers
+- Advanced: 4-5 correct answers
+
+Assessment results and answers are stored in PostgreSQL.
+Recommendations include published lessons matching the skill level.
+
+Run all automated tests:
+npm test
