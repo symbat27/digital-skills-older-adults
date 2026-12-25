@@ -7,52 +7,32 @@
 <section class="surface-card auth-card">
   <h2>Welcome to EasySteps</h2>
 
-  <form (submit)="previewRegister($event)">
+  <form [formGroup]="registrationForm" (ngSubmit)="onSubmit()" novalidate>
 
     <div class="form-fields">
 
-      <app-form-field
-        label="Full name"
-        fieldId="register-name">
+      <app-form-field label="Full name" fieldId="register-name" [error]="errorFor('fullName')">
 
-        <input
-          class="form-input"
-          id="register-name"
-          name="fullName"
-          type="text"
-          autocomplete="name"
-          placeholder="Enter your name"
-          required />
+        <input class="form-input" id="register-name" type="text" formControlName="fullName" autocomplete="name"
+          placeholder="Enter your name" [attr.aria-invalid]="errorFor('fullName') ? 'true' : null"
+          [attr.aria-describedby]="errorFor('fullName') ? 'register-name-error' : null" required />
 
       </app-form-field>
 
-      <app-form-field
-        label="Email address"
-        fieldId="register-email">
+      <app-form-field label="Email address" fieldId="register-email" [error]="errorFor('email')">
 
-        <input
-          class="form-input"
-          id="register-email"
-          name="email"
-          type="email"
-          autocomplete="email"
-          placeholder="example@email.com"
-          required />
+        <input class="form-input" id="register-email" type="email" formControlName="email" autocomplete="email"
+          placeholder="example@email.com" [attr.aria-invalid]="errorFor('email') ? 'true' : null"
+          [attr.aria-describedby]="errorFor('email') ? 'register-email-error' : null" required />
 
       </app-form-field>
 
-      <app-form-field
-        label="Password"
-        fieldId="register-password">
+      <app-form-field label="Password" fieldId="register-password" [error]="errorFor('password')">
 
-        <input
-          class="form-input"
-          id="register-password"
-          name="password"
-          type="password"
-          autocomplete="new-password"
-          placeholder="Create a password"
-          required />
+        <input class="form-input" id="register-password" type="password" minlength="8" formControlName="password"
+          autocomplete="new-password" placeholder="Create a password"
+          [attr.aria-invalid]="errorFor('password') ? 'true' : null"
+          [attr.aria-describedby]="errorFor('password') ? 'register-password-error' : null" required />
 
       </app-form-field>
 
@@ -60,14 +40,15 @@
 
     <div class="auth-actions">
 
-      <button appButton type="submit" class="submit-button">
-        Create account
+      <button appButton type="submit" class="submit-button" [disabled]="isSubmitting()">
+
+        {{ isSubmitting() ? 'Creating account...' : 'Create account' }}
       </button>
 
-      @if (previewMessage()) {
-        <p class="preview-message" role="status">
-          {{ previewMessage() }}
-        </p>
+      @if (submitError()) {
+      <p class="field-error" role="alert">
+        {{ submitError() }}
+      </p>
       }
 
       <p class="auth-link">

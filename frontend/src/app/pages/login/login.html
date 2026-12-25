@@ -7,37 +7,24 @@
 <section class="surface-card auth-card">
   <h2>Welcome back</h2>
 
-  <form (submit)="previewSignIn($event)">
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate>
 
     <div class="form-fields">
 
-      <app-form-field
-        label="Email address"
-        fieldId="login-email">
+      <app-form-field label="Email address" fieldId="login-email" [error]="errorFor('email')">
 
-        <input
-          class="form-input"
-          id="login-email"
-          name="email"
-          type="email"
-          autocomplete="email"
-          placeholder="example@email.com"
-          required />
+        <input class="form-input" id="login-email" type="email" formControlName="email" autocomplete="email"
+          placeholder="example@email.com" [attr.aria-invalid]="errorFor('email') ? 'true' : null"
+          [attr.aria-describedby]="errorFor('email') ? 'login-email-error' : null" required />
 
       </app-form-field>
 
-      <app-form-field
-        label="Password"
-        fieldId="login-password">
+      <app-form-field label="Password" fieldId="login-password" [error]="errorFor('password')">
 
-        <input
-          class="form-input"
-          id="login-password"
-          name="password"
-          type="password"
-          autocomplete="current-password"
-          placeholder="Enter your password"
-          required />
+        <input class="form-input" id="login-password" type="password" formControlName="password"
+          autocomplete="current-password" placeholder="Enter your password"
+          [attr.aria-invalid]="errorFor('password') ? 'true' : null"
+          [attr.aria-describedby]="errorFor('password') ? 'login-password-error' : null" required />
 
       </app-form-field>
 
@@ -45,14 +32,16 @@
 
     <div class="auth-actions">
 
-      <button appButton type="submit" class="submit-button">
-        Sign in
+      <button appButton type="submit" class="submit-button" [disabled]="isSubmitting()">
+
+        {{ isSubmitting() ? 'Signing in...' : 'Sign in' }}
+
       </button>
 
-      @if (previewMessage()) {
-        <p class="preview-message" role="status">
-          {{ previewMessage() }}
-        </p>
+      @if (submitError()) {
+      <p class="field-error" role="alert">
+        {{ submitError() }}
+      </p>
       }
 
       <p class="auth-link">
