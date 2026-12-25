@@ -1,1 +1,138 @@
-<p>assessment works!</p>
+<h1>Initial skills assessment</h1>
+
+<p class="page-description">
+  Answer a few simple questions to find your starting level.
+</p>
+
+<section class="surface-card assessment-card">
+
+  @if (isLoading()) {
+
+    <p role="status">Loading questions...</p>
+
+  } @else if (loadError()) {
+
+    <div class="assessment-state">
+
+      <h2>Assessment unavailable</h2>
+
+      <p role="alert">{{ loadError() }}</p>
+
+      <button appButton type="button" (click)="loadQuestions()">
+        Try again
+      </button>
+
+      <p><a routerLink="/login">Sign in</a></p>
+
+    </div>
+
+  } @else {
+
+    @if (currentQuestion(); as question) {
+
+      <p class="question-counter" aria-live="polite">
+        Question {{ currentIndex() + 1 }}
+        of {{ questions().length }}
+      </p>
+
+      <progress
+        class="assessment-progress"
+        [value]="currentIndex() + 1"
+        [max]="questions().length"
+        aria-label="Assessment progress">
+      </progress>
+
+      <fieldset
+        class="question-fieldset"
+        [attr.aria-describedby]="answerError() ? 'answer-error' : null">
+
+        <legend class="question-title" aria-live="polite">
+          {{ question.question }}
+        </legend>
+
+        <div class="answer-options">
+
+          @for (option of question.options; track option.id) {
+
+            <label class="answer-option">
+
+              <input
+                type="radio"
+                name="assessment-answer"
+                [value]="option.id"
+                [checked]="selectedOptionId() === option.id"
+                [disabled]="isSubmitting()"
+                (change)="selectOption(option.id)" />
+
+              <span>{{ option.text }}</span>
+
+            </label>
+
+          }
+
+        </div>
+
+        @if (answerError()) {
+          <p id="answer-error"
+             class="assessment-error"
+             role="alert">
+            {{ answerError() }}
+          </p>
+        }
+
+      </fieldset>
+
+      @if (submitError()) {
+        <p class="assessment-error" role="alert">
+          {{ submitError() }}
+        </p>
+      }
+
+      <div class="assessment-actions">
+
+        <button
+          appButton
+          type="button"
+          variant="secondary"
+          [disabled]="currentIndex() === 0 || isSubmitting()"
+          (click)="previousQuestion()">
+
+          Previous
+
+        </button>
+
+        <button
+          appButton
+          type="button"
+          [disabled]="isSubmitting()"
+          (click)="nextQuestion()">
+
+          {{
+            isSubmitting()
+              ? 'Saving...'
+              : isLastQuestion()
+                ? 'Finish assessment'
+                : 'Next question'
+          }}
+
+        </button>
+
+      </div>
+
+    } @else {
+
+      <div class="assessment-state">
+        <h2>No questions available</h2>
+
+        <p>Please try again later.</p>
+
+        <button appButton type="button" (click)="loadQuestions()">
+          Try again
+        </button>
+      </div>
+
+    }
+
+  }
+
+</section>

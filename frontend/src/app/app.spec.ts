@@ -19,7 +19,7 @@ describe('Application routing', () => {
   const pages = [
     ['/login', 'Welcome back'],
     ['/register', 'Welcome to EasySteps'],
-    ['/assessment', 'assessment works!'],
+    ['/assessment', 'Initial skills assessment'],
     ['/dashboard', 'dashboard works!'],
     ['/lessons', 'lessons works!'],
     ['/progress', 'progress works!']

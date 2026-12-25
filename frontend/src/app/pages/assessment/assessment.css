@@ -1,0 +1,134 @@
+.assessment-card {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: clamp(20px, 4vw, 48px);
+}
+
+.question-counter {
+  color: var(--color-primary);
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.assessment-progress {
+  display: block;
+  width: 100%;
+  height: 10px;
+  margin-bottom: 36px;
+  border: none;
+  border-radius: 10px;
+  background-color: var(--color-secondary);
+  accent-color: var(--color-primary);
+  overflow: hidden;
+}
+
+.assessment-progress::-webkit-progress-bar {
+  background-color: var(--color-secondary);
+  border-radius: 10px;
+}
+
+.assessment-progress::-webkit-progress-value {
+  background-color: var(--color-primary);
+  border-radius: 10px;
+}
+
+.assessment-progress::-moz-progress-bar {
+  background-color: var(--color-primary);
+  border-radius: 10px;
+}
+
+.question-fieldset {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: none;
+}
+
+.question-title {
+  padding: 0;
+  margin-bottom: 28px;
+  font-size: clamp(1.5rem, 2.5vw, 1.875rem);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.answer-options {
+  display: grid;
+  gap: 16px;
+}
+
+.answer-option {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 68px;
+  padding: 16px 24px;
+  border: 1px solid #788b88;
+  border-radius: var(--radius-small);
+  background-color: #f5f7f7;
+  cursor: pointer;
+}
+
+.answer-option:hover {
+  background-color: var(--color-secondary);
+}
+
+.answer-option:has(input:checked) {
+  background-color: var(--color-secondary);
+  border-color: var(--color-primary);
+}
+
+.answer-option input {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  margin: 0;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.answer-option span {
+  overflow-wrap: anywhere;
+}
+
+.assessment-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 44px;
+}
+
+.assessment-actions button {
+  min-width: 190px;
+}
+
+.assessment-error {
+  color: var(--color-error);
+  font-size: 1.125rem;
+  margin: 16px 0 0;
+}
+
+.assessment-state {
+  text-align: center;
+}
+
+.assessment-state p {
+  margin-top: 16px;
+}
+
+@media (max-width: 600px) {
+  .assessment-actions {
+    flex-direction: column;
+  }
+
+  .assessment-actions button {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .answer-option {
+    gap: 12px;
+    padding: 16px;
+  }
+}
