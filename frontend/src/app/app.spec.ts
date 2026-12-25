@@ -20,7 +20,7 @@ describe('Application routing', () => {
     ['/login', 'Welcome back'],
     ['/register', 'Welcome to EasySteps'],
     ['/assessment', 'Initial skills assessment'],
-    ['/dashboard', 'dashboard works!'],
+    ['/dashboard', 'Your learning dashboard'],
     ['/lessons', 'lessons works!'],
     ['/progress', 'progress works!']
   ];

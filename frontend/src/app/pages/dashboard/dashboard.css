@@ -1,0 +1,270 @@
+
+:host {
+  display: block;
+}
+
+.dashboard-page {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 32px 64px 64px;
+  color: #243646;
+}
+
+.page-heading {
+  margin-bottom: 30px;
+}
+
+.page-heading h1 {
+  margin: 0 0 10px;
+  font-size: 38px;
+  line-height: 1.3;
+  font-weight: 700;
+  color: #193747;
+}
+
+.page-heading p {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.5;
+  color: #596b70;
+}
+
+.dashboard-overview {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  gap: 24px;
+}
+
+.dashboard-card {
+  background: #ffffff;
+  border: 1px solid #dfe5e1;
+  border-radius: 18px;
+  padding: 32px;
+  box-sizing: border-box;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.recommendation-card,
+.skill-card {
+  min-height: 224px;
+}
+
+.section-label {
+  margin: 0 0 16px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #175865;
+}
+
+.lesson-title {
+  margin: 0 0 12px;
+  font-size: 30px;
+  line-height: 1.3;
+  color: #243646;
+}
+
+.dashboard-card p {
+  margin: 0 0 20px;
+  font-size: 20px;
+  line-height: 1.5;
+  color: #596b70;
+}
+
+.primary-button,
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 12px 28px;
+  border-radius: 12px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  box-sizing: border-box;
+  transition: background-color 0.2s ease;
+}
+
+.primary-button {
+  min-width: 240px;
+  background: #175865;
+  color: #ffffff;
+}
+
+.primary-button:hover {
+  background: #104650;
+}
+
+.secondary-button {
+  background: #e1eee7;
+  color: #175865;
+}
+
+.secondary-button:hover {
+  background: #d1e5db;
+}
+
+.skill-card h2 {
+  margin: 0 0 24px;
+  font-size: 24px;
+  color: #243646;
+}
+
+.skill-card .skill-level {
+  margin: 0 0 16px;
+  font-size: 36px;
+  line-height: 1.3;
+  font-weight: 700;
+  color: #175865;
+}
+
+.skill-card .assessment-score {
+  font-size: 22px;
+  color: #243646;
+}
+
+.learning-section,
+.additional-section {
+  margin-top: 36px;
+}
+
+.learning-section > h2,
+.additional-section > h2 {
+  margin: 0 0 26px;
+  font-size: 28px;
+  color: #243646;
+}
+
+.learning-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.learning-card {
+  padding: 24px;
+  min-height: 220px;
+}
+
+.topic-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 16px;
+  background: #e1eee7;
+  border-radius: 14px;
+  color: #175865;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.learning-card h3 {
+  margin: 0 0 10px;
+  font-size: 24px;
+  line-height: 1.4;
+  color: #243646;
+}
+
+.learning-card p {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.learning-card .secondary-button {
+  margin-top: 20px;
+}
+
+.topic-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.topic-link:hover {
+  border-color: #175865;
+  background: #f8fbf9;
+}
+
+.primary-button:focus-visible,
+.secondary-button:focus-visible,
+.topic-link:focus-visible {
+  outline: 3px solid #175865;
+  outline-offset: 4px;
+}
+
+@media (max-width: 1024px) {
+  .dashboard-page {
+    padding: 28px 32px 48px;
+  }
+
+  .dashboard-overview {
+    grid-template-columns: 1.5fr 1fr;
+  }
+
+  .learning-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-card {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-page {
+    padding: 24px 20px 40px;
+  }
+
+  .page-heading h1 {
+    font-size: 30px;
+  }
+
+  .page-heading p {
+    font-size: 18px;
+  }
+
+  .dashboard-overview,
+  .learning-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .dashboard-card {
+    padding: 24px;
+  }
+
+  .lesson-title {
+    font-size: 26px;
+  }
+
+  .skill-card .skill-level {
+    font-size: 30px;
+  }
+
+  .primary-button,
+  .secondary-button {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .learning-card {
+    min-height: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primary-button,
+  .secondary-button,
+  .topic-link {
+    transition: none;
+  }
+}
