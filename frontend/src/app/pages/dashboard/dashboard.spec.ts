@@ -1,21 +1,226 @@
+
+import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+
 import { Dashboard } from './dashboard';
+import { AuthService } from '../../core/services/auth.service';
+import { AssessmentService } from '../../core/services/assessment.service';
+
+import { User } from '../../core/models/auth.models';
+import { AssessmentResult } from '../../core/models/assessment.models';
 
 describe('Dashboard', () => {
   let component: Dashboard;
   let fixture: ComponentFixture<Dashboard>;
 
+  const userState = signal<User | null>(null);
+
+  const resultState = signal<AssessmentResult | null>(null);
+
+  const sampleResult: AssessmentResult = {
+    assessmentId: 1,
+    score: 60,
+    level: 'intermediate',
+    recommendations: [
+      {
+        lessonId: 1,
+        title: 'Digital Safety Basics',
+        description: 'Learn how to stay safe online.'
+      },
+      {
+        lessonId: 2,
+        title: 'Internet Essentials',
+        description: 'Learn how to use the internet.'
+      }
+    ]
+  };
+
   beforeEach(async () => {
+    userState.set(null);
+    resultState.set(null);
+
     await TestBed.configureTestingModule({
       imports: [Dashboard],
+      providers: [
+        provideRouter([]),
+        {
+          provide: AuthService,
+          useValue: {
+            user: userState.asReadonly()
+          }
+        },
+        {
+          provide: AssessmentService,
+          useValue: {
+            result: resultState.asReadonly()
+          }
+        }
+      ]
     }).compileComponents();
 
     fixture = TestBed.createComponent(Dashboard);
     component = fixture.componentInstance;
+
+    fixture.detectChanges();
     await fixture.whenStable();
   });
 
-  it('should create', () => {
+  it('should create the dashboard', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should display the user full name', () => {
+    userState.set({
+      id: 1,
+      fullName: 'Test User',
+      email: 'test@example.com'
+    });
+
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent)
+      .toContain('Welcome back, Test User!');
+  });
+
+  it('should display a welcome message without a user', () => {
+    expect(fixture.nativeElement.textContent)
+      .toContain('Welcome to EasySteps!');
+  });
+
+  it('should display not assessed yet without a result', () => {
+    expect(fixture.nativeElement.textContent)
+      .toContain('Not assessed yet');
+  });
+
+  it('should display beginner skill level', () => {
+    resultState.set({
+      ...sampleResult,
+      score: 20,
+      level: 'beginner'
+    });
+
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('.skill-level').textContent)
+      .toContain('Beginner');
+  });
+
+  it('should display intermediate skill level', () => {
+    resultState.set(sampleResult);
+
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('.skill-level').textContent)
+      .toContain('Intermediate');
+  });
+
+  it('should display advanced skill level', () => {
+    resultState.set({
+      ...sampleResult,
+      score: 100,
+      level: 'advanced'
+    });
+
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('.skill-level').textContent)
+      .toContain('Advanced');
+  });
+
+  it('should display the assessment score', () => {
+    resultState.set(sampleResult);
+
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent)
+      .toContain('Assessment score: 60%');
+  });
+
+  it('should display the first recommended lesson', () => {
+    resultState.set(sampleResult);
+
+    fixture.detectChanges();
+
+    const recommendation = fixture.nativeElement
+      .querySelector('.recommendation-card');
+
+    expect(recommendation.textContent)
+      .toContain('Digital Safety Basics');
+
+    expect(recommendation.textContent)
+      .toContain('Learn how to stay safe online.');
+  });
+
+  it('should display additional recommendations', () => {
+    resultState.set(sampleResult);
+
+    fixture.detectChanges();
+
+    const additional = fixture.nativeElement
+      .querySelector('.additional-section');
+
+    expect(additional).toBeTruthy();
+
+    expect(additional.textContent)
+      .toContain('Internet Essentials');
+  });
+
+  it('should handle empty recommendations', () => {
+    resultState.set({
+      ...sampleResult,
+      recommendations: []
+    });
+
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent)
+      .toContain('There are no personalized recommendations yet.');
+  });
+
+  it('should hide additional recommendations for one lesson', () => {
+    resultState.set({
+      ...sampleResult,
+      recommendations: [sampleResult.recommendations[0]]
+    });
+
+    fixture.detectChanges();
+
+    expect(
+      fixture.nativeElement.querySelector('.additional-section')
+    ).toBeNull();
+  });
+
+  it('should provide a link to the assessment page', () => {
+    const link = fixture.nativeElement
+      .querySelector('.recommendation-card a');
+
+    expect(link.textContent)
+      .toContain('Start assessment');
+
+    expect(link.getAttribute('href'))
+      .toBe('/assessment');
+  });
+
+  it('should provide a link to the lessons page', () => {
+    resultState.set(sampleResult);
+
+    fixture.detectChanges();
+
+    const link = fixture.nativeElement
+      .querySelector('.recommendation-card a');
+
+    expect(link.textContent)
+      .toContain('Browse lessons');
+
+    expect(link.getAttribute('href'))
+      .toBe('/lessons');
+  });
+
+  it('should display three general learning topics', () => {
+    const topics = fixture.nativeElement
+      .querySelectorAll('.topic-link');
+
+    expect(topics.length).toBe(3);
   });
 });
