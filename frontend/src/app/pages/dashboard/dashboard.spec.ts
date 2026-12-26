@@ -312,4 +312,15 @@ it('should not request the latest assessment when a result already exists', () =
   expect(fixture.nativeElement.textContent)
     .toContain('Assessment score: 60%');
 });
+it('should provide a repeat assessment link when a result exists', () => {
+  resultState.set(sampleResult);
+  fixture.detectChanges();
+
+  const link = fixture.nativeElement
+    .querySelector('.skill-card a');
+
+  expect(link).toBeTruthy();
+  expect(link.textContent).toContain('Repeat assessment');
+  expect(link.getAttribute('href')).toBe('/assessment');
+});
 });
