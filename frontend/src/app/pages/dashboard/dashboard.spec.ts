@@ -9,10 +9,13 @@ import { AssessmentService } from '../../core/services/assessment.service';
 
 import { User } from '../../core/models/auth.models';
 import { AssessmentResult } from '../../core/models/assessment.models';
+import { Observable, of, throwError, Subject, tap } from 'rxjs';
 
 describe('Dashboard', () => {
   let component: Dashboard;
   let fixture: ComponentFixture<Dashboard>;
+  let latestResponse: Observable<AssessmentResult | null>;
+let latestRequests: number;
 
   const userState = signal<User | null>(null);
 
@@ -37,6 +40,8 @@ describe('Dashboard', () => {
   };
 
   beforeEach(async () => {
+    latestResponse = of(null);
+latestRequests = 0;
     userState.set(null);
     resultState.set(null);
 
@@ -51,11 +56,19 @@ describe('Dashboard', () => {
           }
         },
         {
-          provide: AssessmentService,
-          useValue: {
-            result: resultState.asReadonly()
-          }
-        }
+  provide: AssessmentService,
+  useValue: {
+    result: resultState.asReadonly(),
+
+    getLatestAssessment: () => {
+      latestRequests++;
+
+      return latestResponse.pipe(
+        tap(result => resultState.set(result))
+      );
+    }
+  }
+}
       ]
     }).compileComponents();
 
@@ -223,4 +236,80 @@ describe('Dashboard', () => {
 
     expect(topics.length).toBe(3);
   });
+  function reopenDashboard(): void {
+  fixture.destroy();
+
+  userState.set({
+    id: 1,
+    fullName: 'Test User',
+    email: 'test@example.com'
+  });
+
+  fixture = TestBed.createComponent(Dashboard);
+  component = fixture.componentInstance;
+  fixture.detectChanges();
+}
+
+it('should restore a saved assessment on dashboard initialization', () => {
+  const response = new Subject<AssessmentResult | null>();
+  latestResponse = response;
+
+  reopenDashboard();
+
+  expect(latestRequests).toBe(1);
+  expect(fixture.nativeElement.textContent)
+    .toContain('Loading your assessment result');
+
+  response.next(sampleResult);
+  response.complete();
+
+  fixture.detectChanges();
+
+  expect(fixture.nativeElement.textContent)
+    .toContain('Assessment score: 60%');
+
+  expect(fixture.nativeElement.textContent)
+    .toContain('Intermediate');
+});
+
+it('should display not assessed yet when no saved result exists', () => {
+  latestResponse = of(null);
+
+  reopenDashboard();
+
+  expect(latestRequests).toBe(1);
+
+  expect(fixture.nativeElement.textContent)
+    .toContain('Not assessed yet');
+});
+
+it('should display a loading error and allow retry', () => {
+  latestResponse = throwError(() => new Error('Network error'));
+
+  reopenDashboard();
+
+  expect(fixture.nativeElement.textContent)
+    .toContain('Your assessment result could not be loaded');
+
+  latestResponse = of(sampleResult);
+
+  fixture.nativeElement.querySelector('button').click();
+  fixture.detectChanges();
+
+  expect(latestRequests).toBe(2);
+
+  expect(fixture.nativeElement.textContent)
+    .toContain('Assessment score: 60%');
+});
+
+it('should not request the latest assessment when a result already exists', () => {
+  resultState.set(sampleResult);
+
+  reopenDashboard();
+
+  expect(latestRequests).toBe(0);
+
+  expect(fixture.nativeElement.textContent)
+    .toContain('Assessment score: 60%');
+});
 });

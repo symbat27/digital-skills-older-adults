@@ -15,6 +15,27 @@
     </p>
   </header>
 
+  @if (isLoading()) {
+
+  <section class="dashboard-card" role="status">
+    <p>Loading your assessment result...</p>
+  </section>
+
+} @else if (loadError()) {
+
+  <section class="dashboard-card" role="alert">
+    <p>{{ loadError() }}</p>
+
+    <button
+      type="button"
+      class="primary-button"
+      (click)="loadLatestAssessment()">
+      Try again
+    </button>
+  </section>
+
+} @else {
+
   <div class="dashboard-overview">
 
     <section class="dashboard-card recommendation-card"
@@ -130,6 +151,7 @@
 
     </section>
 
+  }
   }
 
   <section class="learning-section"

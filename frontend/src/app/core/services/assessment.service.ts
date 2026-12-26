@@ -64,6 +64,36 @@ export class AssessmentService {
     );
   }
 
+  getLatestAssessment(): Observable<AssessmentResult | null> {
+  const token = this.authService.getToken();
+
+  if (!token) {
+    return throwError(() =>
+      new HttpErrorResponse({
+        status: 401,
+        statusText: 'Unauthorized'
+      })
+    );
+  }
+
+  return this.http.get<AssessmentResult | null>(
+    `${API_BASE_URL}/assessments/latest`,
+    {
+      headers: {
+        Authorization: `Bearer ${token}`
+      }
+    }
+  ).pipe(
+    tap(result => {
+      if (this.authService.getToken() === token) {
+        this.resultState.set(
+          result ? { token, result } : null
+        );
+      }
+    })
+  );
+}
+
   submitAssessment(
     payload: AssessmentRequest
   ): Observable<AssessmentResult> {
