@@ -169,4 +169,68 @@ describe('AssessmentService', () => {
 
     expect(service.result()).toBeNull();
   });
+
+  it('should load the latest assessment and store the result', () => {
+  service.getLatestAssessment().subscribe(response => {
+    expect(response).toEqual(mockResult);
+  });
+
+  const request = httpMock.expectOne(
+    `${API_BASE_URL}/assessments/latest`
+  );
+
+  expect(request.request.method).toBe('GET');
+  expect(request.request.headers.get('Authorization'))
+    .toBe('Bearer mock-token');
+
+  request.flush(mockResult);
+
+  expect(service.result()).toEqual(mockResult);
+});
+
+it('should handle a user without a previous assessment', () => {
+  service.getLatestAssessment().subscribe(response => {
+    expect(response).toBeNull();
+  });
+
+  const request = httpMock.expectOne(
+    `${API_BASE_URL}/assessments/latest`
+  );
+
+  request.flush(null, {
+    status: 200,
+    statusText: 'OK'
+  });
+
+  expect(service.result()).toBeNull();
+});
+
+it('should reject unauthenticated latest assessment requests', () => {
+  token.set(null);
+
+  service.getLatestAssessment().subscribe({
+    error: error => {
+      expect(error.status).toBe(401);
+    }
+  });
+
+  httpMock.expectNone(
+    `${API_BASE_URL}/assessments/latest`
+  );
+});
+
+it('should ignore a latest assessment response from an old session', () => {
+  service.getLatestAssessment().subscribe();
+
+  const request = httpMock.expectOne(
+    `${API_BASE_URL}/assessments/latest`
+  );
+
+  token.set('another-user-token');
+
+  request.flush(mockResult);
+
+  expect(service.result()).toBeNull();
+});
+
 });
