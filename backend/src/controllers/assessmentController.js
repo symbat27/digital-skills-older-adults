@@ -1,4 +1,3 @@
-
 const pool = require('../config/db');
 
 const {
@@ -11,6 +10,47 @@ function questions(req, res) {
     return res.status(200).json({
         questions: getQuestions()
     });
+}
+
+async function getLatestAssessment(req, res) {
+    const userId = req.user.id;
+
+    try {
+        const assessment = await pool.query(
+            `SELECT id AS "assessmentId", score, level
+             FROM assessments
+             WHERE user_id = $1
+             ORDER BY completed_at DESC NULLS LAST, id DESC
+             LIMIT 1`,
+            [userId]
+        );
+
+        if (assessment.rows.length === 0) {
+            return res.status(200).json(null);
+        }
+
+        const { assessmentId, score, level } = assessment.rows[0];
+
+        const lessons = await pool.query(
+            `SELECT id AS "lessonId", title, description
+             FROM lessons
+             WHERE difficulty = $1 AND published = TRUE
+             ORDER BY id`,
+            [level]
+        );
+
+        return res.status(200).json({
+            assessmentId,
+            score,
+            level,
+            recommendations: lessons.rows
+        });
+
+    } catch (error) {
+        return res.status(500).json({
+            message: 'Internal server error'
+        });
+    }
 }
 
 async function submitAssessment(req, res) {
@@ -93,5 +133,6 @@ async function submitAssessment(req, res) {
 
 module.exports = {
     questions,
+    getLatestAssessment,
     submitAssessment
 };
