@@ -1,1 +1,203 @@
-<p>lessons works!</p>
+
+<section class="lessons-page" aria-labelledby="lessons-title">
+
+  <header class="page-heading">
+    <h1 id="lessons-title">Browse lessons</h1>
+
+    <p>Pick a topic and learn one step at a time.</p>
+  </header>
+
+  <section class="filters"
+           aria-label="Filter lessons">
+
+    <div class="filter-field">
+
+      <label for="category-filter">Category</label>
+
+      <select
+        id="category-filter"
+        #categoryFilter
+        [value]="selectedCategory()"
+        (change)="selectCategory(categoryFilter.value)">
+
+        <option value="">All categories</option>
+
+        @for (category of categories(); track category) {
+
+          <option [value]="category">
+            {{ formatCategory(category) }}
+          </option>
+
+        }
+
+      </select>
+
+    </div>
+
+    <div class="filter-field">
+
+      <label for="difficulty-filter">Difficulty</label>
+
+      <select
+        id="difficulty-filter"
+        #difficultyFilter
+        [value]="selectedDifficulty()"
+        (change)="selectDifficulty(difficultyFilter.value)">
+
+        <option value="">All levels</option>
+
+        @for (difficulty of difficulties; track difficulty) {
+
+          <option [value]="difficulty">
+            {{ formatDifficulty(difficulty) }}
+          </option>
+
+        }
+
+      </select>
+
+    </div>
+
+    <button
+      type="button"
+      class="secondary-button"
+      (click)="resetFilters()"
+      [disabled]="!selectedCategory() && !selectedDifficulty()">
+
+      Reset filters
+
+    </button>
+
+  </section>
+
+  <div class="catalogue-content"
+       [attr.aria-busy]="loading()">
+
+    @if (loading()) {
+
+      <section class="state-card"
+               role="status">
+
+        <h2>Loading lessons...</h2>
+
+        <p>Please wait a moment.</p>
+
+      </section>
+
+    } @else if (error(); as errorMessage) {
+
+      <section class="state-card error-state"
+               role="alert">
+
+        <h2>Unable to open lessons</h2>
+
+        <p>{{ errorMessage }}</p>
+
+        @if (authenticationRequired()) {
+
+          <a routerLink="/login"
+             class="primary-button">
+
+            Log in
+
+          </a>
+
+        } @else {
+
+          <button
+            type="button"
+            class="primary-button"
+            (click)="loadLessons()">
+
+            Try again
+
+          </button>
+
+        }
+
+      </section>
+
+    } @else if (lessons().length === 0) {
+
+      <section class="state-card"
+               role="status">
+
+        <h2>No lessons found</h2>
+
+        <p>
+          There are no lessons matching the selected filters.
+          Try choosing another category or difficulty level.
+        </p>
+
+        <button
+          type="button"
+          class="primary-button"
+          (click)="resetFilters()">
+
+          Show all lessons
+
+        </button>
+
+      </section>
+
+    } @else {
+
+      <p class="results-count"
+         aria-live="polite">
+
+        {{ lessons().length }}
+        {{ lessons().length === 1 ? 'lesson' : 'lessons' }}
+        available
+
+      </p>
+
+      <div class="lesson-grid">
+
+        @for (lesson of lessons(); track lesson.id) {
+
+          <article class="lesson-card">
+
+            <div class="lesson-content">
+
+              <p class="lesson-category">
+                {{ formatCategory(lesson.category) }}
+              </p>
+
+              <h2 class="lesson-title">
+                {{ lesson.title }}
+              </h2>
+
+              <p class="lesson-description">
+                {{ lesson.description || 'No description available.' }}
+              </p>
+
+            </div>
+
+            <div class="lesson-footer">
+
+              <span class="difficulty-label">
+                {{ formatDifficulty(lesson.difficulty) }}
+              </span>
+
+              <a
+                [routerLink]="['/lessons', lesson.id]"
+                class="primary-button"
+                [attr.aria-label]="'Open lesson: ' + lesson.title">
+
+                Open lesson
+
+              </a>
+
+            </div>
+
+          </article>
+
+        }
+
+      </div>
+
+    }
+
+  </div>
+
+</section>
