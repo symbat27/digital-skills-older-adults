@@ -1,4 +1,3 @@
-
 require('dotenv').config();
 
 const express = require('express');
@@ -7,6 +6,7 @@ const pool = require('./config/db');
 
 const authRoutes = require('./routes/authRoutes');
 const assessmentRoutes = require('./routes/assessmentRoutes');
+const lessonRoutes = require('./routes/lessonRoutes');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -20,6 +20,7 @@ app.use(express.json());
 
 app.use('/api/auth', authRoutes);
 app.use('/api/assessments', assessmentRoutes);
+app.use('/api/lessons', lessonRoutes);
 
 app.get('/api/health', (req, res) => {
     res.status(200).json({
