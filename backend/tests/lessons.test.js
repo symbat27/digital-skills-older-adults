@@ -40,7 +40,8 @@ test('Lesson Catalogue API', async (t) => {
 
         assert.equal(registrationResponse.status, 201);
 
-        const registration = await registrationResponse.json();
+        const registration =
+            await registrationResponse.json();
 
         userId = registration.user.id;
 
@@ -70,13 +71,15 @@ test('Lesson Catalogue API', async (t) => {
 
         const unpublished = await pool.query(
             `INSERT INTO lessons
-             (title, description, content, difficulty, published)
-             VALUES ($1, $2, $3, $4, FALSE)
+             (title, description, content, category,
+              difficulty, published)
+             VALUES ($1, $2, $3, $4, $5, FALSE)
              RETURNING id`,
             [
                 `Unpublished Test ${randomUUID()}`,
                 'Test description',
                 'Test content',
+                'smartphone-basics',
                 'beginner'
             ]
         );
@@ -105,7 +108,8 @@ test('Lesson Catalogue API', async (t) => {
             assert.ok(data.lessons.length > 0);
 
             const expected = await pool.query(
-                `SELECT id, title, description, difficulty
+                `SELECT id, title, description,
+                        category, difficulty
                  FROM lessons
                  WHERE published = TRUE
                  ORDER BY id`
@@ -127,6 +131,8 @@ test('Lesson Catalogue API', async (t) => {
             for (const lesson of data.lessons) {
                 assert.equal(typeof lesson.id, 'number');
                 assert.equal(typeof lesson.title, 'string');
+                assert.equal(typeof lesson.category, 'string');
+                assert.ok(lesson.category.length > 0);
 
                 assert.ok(
                     Object.hasOwn(lesson, 'description')
@@ -155,7 +161,8 @@ test('Lesson Catalogue API', async (t) => {
                 const data = await response.json();
 
                 const expected = await pool.query(
-                    `SELECT id, title, description, difficulty
+                    `SELECT id, title, description,
+                            category, difficulty
                      FROM lessons
                      WHERE published = TRUE
                      AND difficulty = $1
@@ -167,6 +174,32 @@ test('Lesson Catalogue API', async (t) => {
             }
         });
 
+        await t.test('Filter lessons by category', async () => {
+            const category = 'digital-safety';
+
+            const response = await fetch(
+                `${baseUrl}/api/lessons?category=${category}`,
+                { headers }
+            );
+
+            assert.equal(response.status, 200);
+
+            const data = await response.json();
+
+            const expected = await pool.query(
+                `SELECT id, title, description,
+                        category, difficulty
+                 FROM lessons
+                 WHERE published = TRUE
+                 AND category = $1
+                 ORDER BY id`,
+                [category]
+            );
+
+            assert.ok(data.lessons.length > 0);
+            assert.deepEqual(data.lessons, expected.rows);
+        });
+
         await t.test('Reject invalid difficulty', async () => {
             const response = await fetch(
                 `${baseUrl}/api/lessons?difficulty=invalid`,
@@ -174,6 +207,32 @@ test('Lesson Catalogue API', async (t) => {
             );
 
             assert.equal(response.status, 400);
+        });
+
+        await t.test('Reject invalid category', async () => {
+            const response = await fetch(
+                `${baseUrl}/api/lessons?category=invalid%20category`,
+                { headers }
+            );
+
+            assert.equal(response.status, 400);
+        });
+
+        await t.test('Return empty lesson list', async () => {
+            const category = `missing-${randomUUID()}`;
+
+            const response = await fetch(
+                `${baseUrl}/api/lessons?category=${category}`,
+                { headers }
+            );
+
+            assert.equal(response.status, 200);
+
+            const data = await response.json();
+
+            assert.deepEqual(data, {
+                lessons: []
+            });
         });
 
         await t.test('Exclude unpublished lessons', async () => {
@@ -191,6 +250,26 @@ test('Lesson Catalogue API', async (t) => {
                     lesson => lesson.id === unpublishedLessonId
                 ),
                 false
+            );
+        });
+
+        await t.test('Handle database errors', async (st) => {
+            st.mock.method(pool, 'query', async () => {
+                throw new Error('Simulated database failure');
+            });
+
+            const response = await fetch(
+                `${baseUrl}/api/lessons`,
+                { headers }
+            );
+
+            assert.equal(response.status, 500);
+
+            const data = await response.json();
+
+            assert.equal(
+                data.message,
+                'Internal server error'
             );
         });
 
