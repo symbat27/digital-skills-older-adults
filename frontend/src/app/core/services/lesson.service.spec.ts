@@ -10,7 +10,10 @@ import {
 import { LessonService } from './lesson.service';
 import { AuthService } from './auth.service';
 import { API_BASE_URL } from '../config/api.config';
-import { LessonCatalogueResponse } from '../models/lesson.models';
+import {
+  LessonCatalogueResponse,
+  LessonDetailResponse
+} from '../models/lesson.models';
 
 describe('LessonService', () => {
   let service: LessonService;
@@ -214,6 +217,160 @@ describe('LessonService', () => {
     });
 
     const request = httpMock.expectOne(apiUrl);
+
+    request.flush(
+      { message: 'Internal server error' },
+      {
+        status: 500,
+        statusText: 'Internal Server Error'
+      }
+    );
+
+    expect(errorStatus).toBe(500);
+  });
+
+
+  const detailResponse: LessonDetailResponse = {
+    lesson: {
+      id: 4,
+      title: 'Smartphone Basics',
+      description: 'Learn basic smartphone features.',
+      category: 'smartphone-basics',
+      difficulty: 'beginner',
+      content: 'Learn how to connect your smartphone to Wi-Fi.',
+      steps: [
+        {
+          id: 1,
+          stepNumber: 1,
+          title: 'Open Settings',
+          instruction: 'Find and tap the Settings icon.'
+        },
+        {
+          id: 2,
+          stepNumber: 2,
+          title: 'Find Wi-Fi',
+          instruction: 'Open the Wi-Fi settings.'
+        }
+      ]
+    }
+  };
+
+  it('should retrieve an individual lesson with learning steps', () => {
+    service.getLessonById(4).subscribe(response => {
+      expect(response).toEqual(detailResponse);
+      expect(response.lesson.steps.length).toBe(2);
+      expect(response.lesson.steps[0].stepNumber).toBe(1);
+    });
+
+    const request = httpMock.expectOne(`${apiUrl}/4`);
+
+    expect(request.request.method).toBe('GET');
+
+    request.flush(detailResponse);
+  });
+
+  it('should include JWT authorization for lesson details', () => {
+    service.getLessonById(4).subscribe();
+
+    const request = httpMock.expectOne(`${apiUrl}/4`);
+
+    expect(
+      request.request.headers.get('Authorization')
+    ).toBe('Bearer test-token');
+
+    request.flush(detailResponse);
+  });
+
+  it('should reject lesson detail requests without a token', () => {
+    token = null;
+
+    let errorStatus: number | undefined;
+
+    service.getLessonById(4).subscribe({
+      error: error => {
+        errorStatus = error.status;
+      }
+    });
+
+    expect(errorStatus).toBe(401);
+
+    httpMock.expectNone(`${apiUrl}/4`);
+  });
+
+  it('should reject invalid lesson IDs without sending requests', () => {
+    const invalidIds = [0, -1, 1.5, NaN, Infinity];
+
+    for (const id of invalidIds) {
+      let errorStatus: number | undefined;
+
+      service.getLessonById(id).subscribe({
+        error: error => {
+          errorStatus = error.status;
+        }
+      });
+
+      expect(errorStatus).toBe(400);
+    }
+
+    httpMock.expectNone(req =>
+      req.url.startsWith(`${apiUrl}/`)
+    );
+  });
+
+  it('should propagate lesson not found errors', () => {
+    let errorStatus: number | undefined;
+
+    service.getLessonById(999).subscribe({
+      error: error => {
+        errorStatus = error.status;
+      }
+    });
+
+    const request = httpMock.expectOne(`${apiUrl}/999`);
+
+    request.flush(
+      { message: 'Lesson not found' },
+      {
+        status: 404,
+        statusText: 'Not Found'
+      }
+    );
+
+    expect(errorStatus).toBe(404);
+  });
+
+  it('should propagate lesson authentication errors', () => {
+    let errorStatus: number | undefined;
+
+    service.getLessonById(4).subscribe({
+      error: error => {
+        errorStatus = error.status;
+      }
+    });
+
+    const request = httpMock.expectOne(`${apiUrl}/4`);
+
+    request.flush(
+      { message: 'Forbidden' },
+      {
+        status: 403,
+        statusText: 'Forbidden'
+      }
+    );
+
+    expect(errorStatus).toBe(403);
+  });
+
+  it('should propagate lesson detail server errors', () => {
+    let errorStatus: number | undefined;
+
+    service.getLessonById(4).subscribe({
+      error: error => {
+        errorStatus = error.status;
+      }
+    });
+
+    const request = httpMock.expectOne(`${apiUrl}/4`);
 
     request.flush(
       { message: 'Internal server error' },

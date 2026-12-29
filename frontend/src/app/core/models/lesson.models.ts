@@ -18,3 +18,19 @@ export interface LessonFilters {
   category?: string;
   difficulty?: LessonDifficulty;
 }
+
+export interface LessonStep {
+  id: number;
+  stepNumber: number;
+  title: string;
+  instruction: string;
+}
+
+export interface LessonDetailData extends Lesson {
+  content: string;
+  steps: LessonStep[];
+}
+
+export interface LessonDetailResponse {
+  lesson: LessonDetailData;
+}

@@ -1,0 +1,305 @@
+
+:host {
+  display: block;
+}
+
+.lesson-page {
+  overflow-wrap: anywhere;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  margin-bottom: 24px;
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--color-primary);
+}
+
+.lesson-header {
+  margin-bottom: 32px;
+}
+
+.lesson-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.category-label,
+.difficulty-label {
+  padding: 8px 16px;
+  border-radius: var(--radius-small);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.category-label {
+  background: #e2efe7;
+  color: var(--color-primary);
+}
+
+.difficulty-label {
+  background: #e7e1f5;
+  color: #514577;
+}
+
+.lesson-description {
+  margin: 12px 0 0;
+  font-size: 20px;
+  color: var(--color-muted);
+}
+
+.lesson-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 28px;
+}
+
+.learning-area,
+.lesson-sidebar {
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+}
+
+.progress-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.progress-heading h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.progress-percent {
+  color: var(--color-primary);
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.progress-bar {
+  display: block;
+  width: 100%;
+  height: 14px;
+  accent-color: var(--color-primary);
+}
+
+.progress-caption {
+  margin: 12px 0 0;
+  font-size: 17px;
+  color: var(--color-muted);
+}
+
+.step-content {
+  min-height: 280px;
+  padding: 16px 0 32px;
+  text-align: center;
+}
+
+.step-counter {
+  margin-bottom: 20px;
+  color: var(--color-primary);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.step-number,
+.completion-symbol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 24px;
+  border-radius: 24px;
+  background: #e7e1f5;
+  color: #514577;
+  font-size: 42px;
+  font-weight: 700;
+}
+
+.step-content h2 {
+  margin-bottom: 20px;
+  font-size: clamp(26px, 3vw, 34px);
+}
+
+.step-instruction {
+  max-width: 640px;
+  margin: 0 auto;
+  font-size: 22px;
+  line-height: 1.65;
+  white-space: pre-line;
+  color: var(--color-text);
+}
+
+.step-navigation,
+.completion-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.primary-button,
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: var(--control-height);
+  padding: 12px 20px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-small);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+}
+
+.primary-button {
+  background: var(--color-primary);
+  color: white;
+}
+
+.primary-button:hover {
+  background: var(--color-primary-hover);
+}
+
+.secondary-button {
+  background: var(--color-secondary);
+  color: var(--color-primary);
+}
+
+.secondary-button:hover:not(:disabled) {
+  background: #d1e5db;
+}
+
+.secondary-button:disabled {
+  background: #eef1ef;
+  color: var(--color-muted);
+  cursor: not-allowed;
+}
+
+.objectives-card {
+  padding: 28px;
+  border-radius: var(--radius-large);
+  background: #e2efe7;
+}
+
+.objectives-card h2,
+.overview-card h2 {
+  margin-bottom: 20px;
+  font-size: 24px;
+}
+
+.objectives-card p {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.65;
+  white-space: pre-line;
+}
+
+.lesson-information {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+}
+
+.lesson-information div {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.lesson-information dt {
+  margin-bottom: 6px;
+  font-size: 16px;
+  color: var(--color-muted);
+}
+
+.lesson-information dd {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.repeat-button {
+  width: 100%;
+  margin-top: 24px;
+}
+
+.completion-card,
+.state-card {
+  text-align: center;
+}
+
+.completion-symbol {
+  background: var(--color-secondary);
+  color: var(--color-success);
+}
+
+.completion-card h2,
+.state-card h1,
+.state-card h2 {
+  font-size: 28px;
+}
+
+.completion-card p,
+.state-card p {
+  margin-bottom: 28px;
+  color: var(--color-muted);
+  line-height: 1.6;
+}
+
+.error-state {
+  border-left: 5px solid var(--color-error);
+}
+
+.error-state h1 {
+  color: var(--color-error);
+}
+
+@media (max-width: 900px) {
+  .lesson-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .lesson-sidebar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .lesson-page {
+    padding: 24px 20px 40px;
+  }
+
+  .lesson-sidebar,
+  .step-navigation,
+  .completion-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .step-content {
+    min-height: 0;
+  }
+
+  .step-instruction,
+  .lesson-description {
+    font-size: 18px;
+  }
+
+  .primary-button,
+  .secondary-button {
+    width: 100%;
+  }
+}
