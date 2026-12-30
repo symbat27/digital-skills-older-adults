@@ -104,3 +104,14 @@ npm test
 
 The test runner executes test files sequentially because
 integration tests use a shared PostgreSQL database.
+
+## Lesson Seed Data (DSOA-28)
+
+After applying lesson_steps.sql, run:
+
+docker cp database/lesson_seed.sql dsoa-postgres:/tmp/lesson_seed.sql
+
+docker exec dsoa-postgres psql -v ON_ERROR_STOP=1 -U dsoa_user -d digital_skills -f /tmp/lesson_seed.sql
+
+The seed provides six lessons and thirty ordered learning steps.
+Existing lesson IDs are preserved.

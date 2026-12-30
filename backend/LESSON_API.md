@@ -153,3 +153,15 @@ npm test
 
 The test suite covers authorization, lesson retrieval, step ordering,
 PostgreSQL persistence, invalid IDs, unavailable content and error handling.
+
+## Initial Learning Content (DSOA-28)
+
+Six published lessons are available with five learning steps each.
+
+GET /api/lessons returns lesson summaries.
+GET /api/lessons/:id returns detailed content and ordered steps.
+
+The API contract remains unchanged.
+Use stepNumber for step ordering.
+
+Seed file: database/lesson_seed.sql.
