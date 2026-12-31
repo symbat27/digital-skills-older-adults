@@ -73,3 +73,39 @@ Final backend test results:
 
 All previous 36 test entries continue to pass.
 Full frontend integration verification is pending.
+
+## DSOA-27 - Lesson Content and Steps API
+
+Date: 30 December 2026
+
+### Test Results
+
+| Metric | Result |
+|---|---:|
+| Total Backend tests | 68 |
+| Passed | 68 |
+| Failed | 0 |
+| Skipped | 0 |
+| New test suite count, including parent test | 12 |
+| npm audit vulnerabilities | 0 |
+
+### Verified Functionality
+
+- JWT authentication
+- Published lesson details retrieval
+- Ordered learning steps
+- PostgreSQL data retrieval
+- Invalid lesson ID validation
+- Unpublished lesson protection
+- Missing lesson handling
+- Missing learning steps handling
+- Empty content handling
+- Database error handling
+- Regression compatibility
+
+Backend tests are executed sequentially to prevent interference
+between temporary database fixtures.
+
+Temporary test users, lessons and steps are removed after execution.
+
+All automated tests passed successfully.
