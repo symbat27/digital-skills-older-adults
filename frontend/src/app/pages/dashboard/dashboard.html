@@ -1,4 +1,3 @@
-
 <section class="dashboard-page" aria-labelledby="dashboard-title">
 
   <header class="page-heading">
@@ -17,189 +16,249 @@
 
   @if (isLoading()) {
 
-  <section class="dashboard-card" role="status">
-    <p>Loading your assessment result...</p>
-  </section>
-
-} @else if (loadError()) {
-
-  <section class="dashboard-card" role="alert">
-    <p>{{ loadError() }}</p>
-
-    <button
-      type="button"
-      class="primary-button"
-      (click)="loadLatestAssessment()">
-      Try again
-    </button>
-  </section>
-
-} @else {
-
-  <div class="dashboard-overview">
-
-    <section class="dashboard-card recommendation-card"
-             aria-labelledby="recommendation-title">
-
-      <h2 id="recommendation-title" class="section-label">
-        Recommended next lesson
-      </h2>
-
-      @if (recommendedLesson(); as lesson) {
-
-        <h3 class="lesson-title">{{ lesson.title }}</h3>
-
-        <p>{{ lesson.description }}</p>
-
-        <a routerLink="/lessons" class="primary-button">
-          Browse lessons
-        </a>
-
-      } @else if (result()) {
-
-        <h3 class="lesson-title">
-          Explore available lessons
-        </h3>
-
-        <p>
-          There are no personalized recommendations yet.
-          You can still choose a topic to learn.
-        </p>
-
-        <a routerLink="/lessons" class="primary-button">
-          Browse lessons
-        </a>
-
-      } @else {
-
-        <h3 class="lesson-title">
-          Find your starting level
-        </h3>
-
-        <p>
-          Complete a short skills assessment to receive
-          personalized learning recommendations.
-        </p>
-
-        <a routerLink="/assessment" class="primary-button">
-          Start assessment
-        </a>
-
-      }
-
+    <section class="dashboard-card" role="status">
+      <p>Loading your assessment result...</p>
     </section>
 
-    <section class="dashboard-card skill-card"
-             aria-labelledby="skill-title">
+  } @else if (loadError()) {
 
-      <h2 id="skill-title">Your skill level</h2>
+    <section class="dashboard-card" role="alert">
+      <p>{{ loadError() }}</p>
 
-      <p class="skill-level">{{ skillLevel() }}</p>
-
-      @if (result(); as assessmentResult) {
-
-        <p class="assessment-score">
-          Assessment score: {{ assessmentResult.score }}%
-        </p>
-
-        <a routerLink="/assessment" class="secondary-button">
-  Repeat assessment
-</a>
-
-      } @else {
-
-        <p>
-          Complete the assessment to discover your
-          digital skills level.
-        </p>
-
-      }
-
+      <button
+        type="button"
+        class="primary-button"
+        (click)="loadLatestAssessment()">
+        Try again
+      </button>
     </section>
 
-  </div>
+  } @else {
 
-  @if (additionalRecommendations().length > 0) {
+    <div class="dashboard-overview">
 
-    <section class="additional-section"
-             aria-labelledby="additional-title">
+      <section
+        class="dashboard-card recommendation-card"
+        aria-labelledby="recommendation-title">
 
-      <h2 id="additional-title">
-        More recommended lessons
-      </h2>
+        <div class="recommendation-content">
 
-      <div class="learning-grid">
+        <h2 id="recommendation-title" class="section-label">
+          Recommended next lesson
+        </h2>
 
-        @for (lesson of additionalRecommendations();
-              track lesson.lessonId) {
+        @if (recommendedLesson(); as lesson) {
 
-          <article class="dashboard-card learning-card">
+          <h3 class="lesson-title">{{ lesson.title }}</h3>
 
-            <span class="topic-number" aria-hidden="true">
-              {{ $index + 1 }}
-            </span>
+          <p>{{ lesson.description }}</p>
 
-            <h3>{{ lesson.title }}</h3>
+          <a routerLink="/lessons" class="primary-button">
+            Browse lessons
+          </a>
 
-            <p>{{ lesson.description }}</p>
+        } @else if (result()) {
 
-            <a routerLink="/lessons" class="secondary-button">
-              Browse lessons
-            </a>
+          <h3 class="lesson-title">
+            Explore available lessons
+          </h3>
 
-          </article>
+          <p>
+            There are no personalized recommendations yet.
+            You can still choose a topic to learn.
+          </p>
+
+          <a routerLink="/lessons" class="primary-button">
+            Browse lessons
+          </a>
+
+        } @else {
+
+          <h3 class="lesson-title">
+            Find your starting level
+          </h3>
+
+          <p>
+            Complete a short skills assessment to receive
+            personalized learning recommendations.
+          </p>
+
+          <a routerLink="/assessment" class="primary-button">
+            Start assessment
+          </a>
+
+        }
+        </div>
+
+<img
+  class="hero-illustration"
+  src="images/learning-hero.png"
+  alt=""
+  width="1440"
+  height="1080"
+  aria-hidden="true">
+
+      </section>
+
+      <section
+        class="dashboard-card skill-card"
+        aria-labelledby="skill-title">
+
+        <h2 id="skill-title">Your skill level</h2>
+
+        <p class="skill-level">{{ skillLevel() }}</p>
+
+        @if (result(); as assessmentResult) {
+
+          <div class="score-block">
+
+            <p class="assessment-score">
+              Assessment score: {{ assessmentResult.score }}%
+            </p>
+
+            <meter
+              class="score-meter"
+              min="0"
+              max="100"
+              [value]="assessmentResult.score"
+              aria-label="Assessment score">
+              {{ assessmentResult.score }}%
+            </meter>
+
+          </div>
+
+          <a routerLink="/assessment" class="secondary-button">
+            Repeat assessment
+          </a>
+
+        } @else {
+
+          <p>
+            Complete the assessment to discover your
+            digital skills level.
+          </p>
 
         }
 
-      </div>
-
-    </section>
-
-  }
-  }
-
-  <section class="learning-section"
-           aria-labelledby="learning-title">
-
-    <h2 id="learning-title">Choose what to learn</h2>
-
-    <div class="learning-grid">
-
-      <a routerLink="/lessons"
-         class="dashboard-card learning-card topic-link">
-
-        <span class="topic-number" aria-hidden="true">1</span>
-
-        <h3>Smartphone Basics</h3>
-
-        <p>Calls, settings and useful apps</p>
-
-      </a>
-
-      <a routerLink="/lessons"
-         class="dashboard-card learning-card topic-link">
-
-        <span class="topic-number" aria-hidden="true">2</span>
-
-        <h3>Internet Essentials</h3>
-
-        <p>Browsing and searching safely</p>
-
-      </a>
-
-      <a routerLink="/lessons"
-         class="dashboard-card learning-card topic-link">
-
-        <span class="topic-number" aria-hidden="true">3</span>
-
-        <h3>Online Services</h3>
-
-        <p>Everyday digital services</p>
-
-      </a>
+      </section>
 
     </div>
 
-  </section>
+    @if (additionalRecommendations().length > 0) {
+
+      <section
+        class="additional-section"
+        aria-labelledby="additional-title">
+
+        <h2 id="additional-title">
+          More recommended lessons
+        </h2>
+
+        <div class="learning-grid">
+
+          @for (
+            lesson of additionalRecommendations();
+            track lesson.lessonId
+          ) {
+
+            <article class="dashboard-card learning-card">
+
+              <h3>{{ lesson.title }}</h3>
+
+              <p>{{ lesson.description }}</p>
+
+              <a routerLink="/lessons" class="secondary-button">
+                Browse lessons
+              </a>
+
+            </article>
+
+          }
+
+        </div>
+
+      </section>
+
+    }
+
+  }
+
+  <section
+  class="learning-section"
+  aria-labelledby="learning-title">
+
+  <h2 id="learning-title">Choose what to learn</h2>
+
+  <div class="learning-grid">
+
+    <a
+      routerLink="/lessons"
+      class="dashboard-card learning-card topic-link smartphone-card">
+
+      <h3>Smartphone Basics</h3>
+
+      <p>Calls, settings and useful apps</p>
+
+      <img
+        class="topic-illustration"
+        src="images/smartphone.png"
+        alt=""
+        width="96"
+        height="96"
+        loading="lazy">
+
+      <span class="topic-action">
+        Explore lessons <span aria-hidden="true">→</span>
+      </span>
+
+    </a>
+
+    <a
+      routerLink="/lessons"
+      class="dashboard-card learning-card topic-link internet-card">
+
+      <h3>Internet Essentials</h3>
+
+      <p>Browsing and searching safely</p>
+
+      <img
+        class="topic-illustration"
+        src="images/internet.png"
+        alt=""
+        width="96"
+        height="96"
+        loading="lazy">
+
+      <span class="topic-action">
+        Explore lessons <span aria-hidden="true">→</span>
+      </span>
+
+    </a>
+
+    <a
+      routerLink="/lessons"
+      class="dashboard-card learning-card topic-link services-card">
+
+      <h3>Online Services</h3>
+
+      <p>Everyday digital services</p>
+
+      <img
+        class="topic-illustration"
+        src="images/online-services.png"
+        alt=""
+        width="96"
+        height="96"
+        loading="lazy">
+
+      <span class="topic-action">
+        Explore lessons <span aria-hidden="true">→</span>
+      </span>
+
+    </a>
+
+  </div>
+
+</section>
 
 </section>

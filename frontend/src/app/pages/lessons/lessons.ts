@@ -158,4 +158,28 @@ export class Lessons implements OnInit {
     return difficulty.charAt(0).toUpperCase() +
       difficulty.slice(1);
   }
+  categoryImage(category: string): string | null {
+  switch (category) {
+    case 'smartphone-basics':
+      return 'images/smartphone.png';
+
+    case 'internet-essentials':
+      return 'images/internet.png';
+
+    case 'online-services':
+      return 'images/online-services.png';
+
+    case 'digital-communication':
+      return 'images/communication.png';
+
+    case 'digital-safety':
+      return 'images/digital-safety.png';
+
+    case 'advanced-digital-skills':
+      return 'images/advanced-skills.png';
+
+    default:
+      return null;
+  }
+}
 }

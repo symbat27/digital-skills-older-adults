@@ -155,42 +155,64 @@
 
         @for (lesson of lessons(); track lesson.id) {
 
-          <article class="lesson-card">
+          <article
+  class="lesson-card"
+  [attr.data-category]="lesson.category">
 
-            <div class="lesson-content">
+  <div class="lesson-top">
 
-              <p class="lesson-category">
-                {{ formatCategory(lesson.category) }}
-              </p>
+    @if (categoryImage(lesson.category); as image) {
+      <img
+        class="lesson-illustration"
+        [src]="image"
+        alt=""
+        width="96"
+        height="96"
+        loading="lazy">
+    }
 
-              <h2 class="lesson-title">
-                {{ lesson.title }}
-              </h2>
+    <span class="difficulty-label">
+      {{ formatDifficulty(lesson.difficulty) }}
+    </span>
 
-              <p class="lesson-description">
-                {{ lesson.description || 'No description available.' }}
-              </p>
+  </div>
 
-            </div>
+  <div class="lesson-content">
 
-            <div class="lesson-footer">
+    @if (
+      formatCategory(lesson.category).toLowerCase()
+        !== lesson.title.trim().toLowerCase()
+    ) {
+      <p class="lesson-category">
+        {{ formatCategory(lesson.category) }}
+      </p>
+    }
 
-              <span class="difficulty-label">
-                {{ formatDifficulty(lesson.difficulty) }}
-              </span>
+    <h2 class="lesson-title">
+      {{ lesson.title }}
+    </h2>
 
-              <a
-                [routerLink]="['/lessons', lesson.id]"
-                class="primary-button"
-                [attr.aria-label]="'Open lesson: ' + lesson.title">
+    <p class="lesson-description">
+      {{ lesson.description || 'No description available.' }}
+    </p>
 
-                Open lesson
+  </div>
 
-              </a>
+  <div class="lesson-footer">
 
-            </div>
+    <a
+      [routerLink]="['/lessons', lesson.id]"
+      class="primary-button"
+      [attr.aria-label]="'Open lesson: ' + lesson.title">
 
-          </article>
+      Open lesson
+      <span aria-hidden="true">→</span>
+
+    </a>
+
+  </div>
+
+</article>
 
         }
 

@@ -1,4 +1,4 @@
-<section class="page-container lesson-page">
+<section class="lesson-page">
 
   <a routerLink="/lessons" class="back-link">
     <span aria-hidden="true">&larr;</span>
@@ -71,7 +71,7 @@
 
     <div class="lesson-layout">
 
-      <main class="learning-area">
+      <section class="learning-area" aria-label="Lesson content">
 
         @if (totalSteps() === 0) {
 
@@ -219,7 +219,7 @@
 
         }
 
-      </main>
+      </section>
 
       <aside class="lesson-sidebar">
 
@@ -233,43 +233,95 @@
 
         </section>
 
-        <section class="surface-card overview-card">
+        <section
+  class="surface-card overview-card"
+  aria-labelledby="overview-title">
 
-          <h2>Lesson overview</h2>
+  <h2 id="overview-title">Lesson overview</h2>
 
-          <dl class="lesson-information">
+  @if (totalSteps() > 0) {
 
-            <div>
-              <dt>Difficulty</dt>
-              <dd>{{ currentLesson.difficulty | titlecase }}</dd>
-            </div>
+    <ol class="lesson-step-list">
 
-            <div>
-              <dt>Learning steps</dt>
-              <dd>{{ totalSteps() }}</dd>
-            </div>
+      @for (step of steps(); track step.id; let i = $index) {
 
-            <div>
-              <dt>Completed</dt>
-              <dd>{{ completedSteps() }} of {{ totalSteps() }}</dd>
-            </div>
+        <li
+          class="lesson-step-item"
+          [class.step-active]="
+            i === currentStepIndex() && !lessonCompleted()
+          "
+          [class.step-completed]="i < completedSteps()"
+          [attr.aria-current]="
+            i === currentStepIndex() && !lessonCompleted()
+              ? 'step'
+              : null
+          ">
 
-          </dl>
+          <span class="step-marker" aria-hidden="true">
 
-          @if (totalSteps() > 0 && !lessonCompleted()) {
+            @if (i < completedSteps()) {
+              &#10003;
+            } @else {
+              {{ i + 1 }}
+            }
 
-            <button
-              type="button"
-              class="secondary-button repeat-button"
-              (click)="repeatLesson()">
+          </span>
 
-              Start from the beginning
+          <div class="step-item-content">
 
-            </button>
+            <span class="step-item-title">
+              {{ step.title }}
+            </span>
 
-          }
+            <span class="step-status">
 
-        </section>
+              @if (
+                i === currentStepIndex() &&
+                !lessonCompleted()
+              ) {
+
+                Current step
+
+              } @else if (i < completedSteps()) {
+
+                Completed
+
+              } @else {
+
+                Not started
+
+              }
+
+            </span>
+
+          </div>
+
+        </li>
+
+      }
+
+    </ol>
+
+    @if (!lessonCompleted()) {
+
+      <button
+        type="button"
+        class="secondary-button repeat-button"
+        (click)="repeatLesson()">
+
+        Start from the beginning
+
+      </button>
+
+    }
+
+  } @else {
+
+    <p>No learning steps available.</p>
+
+  }
+
+</section>
 
       </aside>
 

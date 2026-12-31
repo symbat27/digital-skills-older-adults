@@ -1,31 +1,97 @@
+
 <header class="site-header">
+
   <div class="header-container">
 
     <a class="brand" routerLink="/dashboard">
+
       <span class="brand-icon" aria-hidden="true">+</span>
-      <span>EasySteps</span>
+
+      <span class="brand-name">EasySteps</span>
+
     </a>
 
     <nav class="navigation" aria-label="Main navigation">
 
-      <a routerLink="/dashboard"
-         routerLinkActive="active"
-         ariaCurrentWhenActive="page">
-        Dashboard
+      <a
+        routerLink="/dashboard"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page">
+
+        <svg class="nav-icon"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.8"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             aria-hidden="true"
+             focusable="false">
+
+          <rect x="3" y="3" width="8" height="8" rx="2"/>
+          <rect x="13" y="3" width="8" height="8" rx="2"/>
+          <rect x="3" y="13" width="8" height="8" rx="2"/>
+          <rect x="13" y="13" width="8" height="8" rx="2"/>
+
+        </svg>
+
+        <span>Dashboard</span>
+
       </a>
 
-      <a routerLink="/lessons"
-         routerLinkActive="active"
-         ariaCurrentWhenActive="page">
-        Lessons
+      <a
+        routerLink="/lessons"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page">
+
+        <svg class="nav-icon"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.8"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             aria-hidden="true"
+             focusable="false">
+
+          <path d="M12 7C9 4 6 4 3 5v15c3-1 6-1 9 1"/>
+          <path d="M12 7c3-3 6-3 9-2v15c-3-1-6-1-9 1"/>
+          <path d="M12 7v14"/>
+
+        </svg>
+
+        <span>Lessons</span>
+
       </a>
 
-      <a routerLink="/progress"
-         routerLinkActive="active"
-         ariaCurrentWhenActive="page">
-        My Progress
+      <a
+        routerLink="/progress"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page">
+
+        <svg class="nav-icon"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.8"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             aria-hidden="true"
+             focusable="false">
+
+          <path d="M4 3v17h17"/>
+          <path d="M8 16v-4"/>
+          <path d="M13 16V8"/>
+          <path d="M18 16V5"/>
+
+        </svg>
+
+        <span>My Progress</span>
+
       </a>
 
     </nav>
+
   </div>
+
 </header>

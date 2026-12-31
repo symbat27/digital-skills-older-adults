@@ -1,5 +1,19 @@
-<app-header />
 
-<main id="main-content" class="page-container">
-  <router-outlet />
-</main>
+<a href="#main-content" class="skip-link">
+  Skip to main content
+</a>
+
+<div class="app-shell">
+
+  <app-header />
+
+  <main
+    id="main-content"
+    class="page-container app-content"
+    tabindex="-1">
+
+    <router-outlet />
+
+  </main>
+
+</div>
