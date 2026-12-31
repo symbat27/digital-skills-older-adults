@@ -85,3 +85,22 @@ Recommendations include published lessons matching the skill level.
 
 Run all automated tests:
 npm test
+
+## Lesson Content Database Migration (DSOA-27)
+
+Apply the database migration after assessment.sql
+and lesson_catalogue.sql.
+
+docker cp database/lesson_steps.sql dsoa-postgres:/tmp/lesson_steps.sql
+
+docker exec dsoa-postgres psql -v ON_ERROR_STOP=1 -U dsoa_user -d digital_skills -f /tmp/lesson_steps.sql
+
+The migration creates the lesson_steps table without removing
+existing lesson or assessment data.
+
+Run all Backend tests:
+
+npm test
+
+The test runner executes test files sequentially because
+integration tests use a shared PostgreSQL database.
