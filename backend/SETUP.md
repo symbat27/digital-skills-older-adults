@@ -115,3 +115,14 @@ docker exec dsoa-postgres psql -v ON_ERROR_STOP=1 -U dsoa_user -d digital_skills
 
 The seed provides six lessons and thirty ordered learning steps.
 Existing lesson IDs are preserved.
+
+## Assessment Question Bank Migration (DSOA-32)
+
+After applying assessment.sql, execute:
+
+docker cp database/assessment_question_bank.sql dsoa-postgres:/tmp/assessment_question_bank.sql
+
+docker exec dsoa-postgres psql -v ON_ERROR_STOP=1 -U dsoa_user -d digital_skills -f /tmp/assessment_question_bank.sql
+
+The migration preserves existing assessment records and can be executed repeatedly without creating duplicate seed data.
+

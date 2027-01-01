@@ -6,10 +6,40 @@ const {
     calculateResult
 } = require('../services/assessmentService');
 
-function questions(req, res) {
-    return res.status(200).json({
-        questions: getQuestions()
-    });
+const {
+    getExpandedQuestions
+} = require('../services/assessmentQuestionBankService');
+
+async function questions(req, res) {
+    const { version } = req.query;
+
+    if (version === undefined || version === '1') {
+        return res.status(200).json({
+            questions: getQuestions()
+        });
+    }
+
+    if (version !== '2') {
+        return res.status(400).json({
+            message: 'Invalid assessment version'
+        });
+    }
+
+    try {
+        const questionBank = await getExpandedQuestions();
+
+        return res.status(200).json({
+            version: 2,
+            questions: questionBank
+        });
+
+    } catch (error) {
+        console.error('Failed to retrieve assessment question bank');
+
+        return res.status(500).json({
+            message: 'Internal server error'
+        });
+    }
 }
 
 async function getLatestAssessment(req, res) {
@@ -29,7 +59,8 @@ async function getLatestAssessment(req, res) {
             return res.status(200).json(null);
         }
 
-        const { assessmentId, score, level } = assessment.rows[0];
+        const { assessmentId, score, level } =
+            assessment.rows[0];
 
         const lessons = await pool.query(
             `SELECT id AS "lessonId", title, description
@@ -54,8 +85,14 @@ async function getLatestAssessment(req, res) {
 }
 
 async function submitAssessment(req, res) {
-    const { answers } = req.body || {};
+    const { answers, version } = req.body || {};
     const userId = req.user.id;
+
+    if (version !== undefined && version !== 1) {
+        return res.status(400).json({
+            message: 'Unsupported assessment version'
+        });
+    }
 
     if (!validateAnswers(answers)) {
         return res.status(400).json({
