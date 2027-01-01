@@ -14,7 +14,8 @@ import { AuthService } from './auth.service';
 
 import {
   LessonCatalogueResponse,
-  LessonFilters
+  LessonFilters,
+  LessonDetailResponse
 } from '../models/lesson.models';
 
 @Injectable({
@@ -56,6 +57,40 @@ export class LessonService {
           Authorization: `Bearer ${token}`
         },
         params
+      }
+    );
+  }
+
+  getLessonById(
+    id: number
+  ): Observable<LessonDetailResponse> {
+
+    const token = this.authService.getToken();
+
+    if (!token) {
+      return throwError(() =>
+        new HttpErrorResponse({
+          status: 401,
+          statusText: 'Unauthorized'
+        })
+      );
+    }
+
+    if (!Number.isSafeInteger(id) || id <= 0) {
+      return throwError(() =>
+        new HttpErrorResponse({
+          status: 400,
+          statusText: 'Invalid lesson ID'
+        })
+      );
+    }
+
+    return this.http.get<LessonDetailResponse>(
+      `${API_BASE_URL}/lessons/${id}`,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
       }
     );
   }

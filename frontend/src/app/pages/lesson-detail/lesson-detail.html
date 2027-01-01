@@ -1,0 +1,296 @@
+<section class="page-container lesson-page">
+
+  <a routerLink="/lessons" class="back-link">
+    <span aria-hidden="true">&larr;</span>
+    Back to lessons
+  </a>
+
+  @if (loading()) {
+
+    <section class="state-card" role="status">
+      <h1>Loading lesson...</h1>
+      <p>Please wait a moment.</p>
+    </section>
+
+  } @else if (error(); as message) {
+
+    <section class="surface-card state-card error-state">
+
+      <h1>Unable to open lesson</h1>
+
+      <p role="alert">{{ message }}</p>
+
+      @if (authenticationRequired()) {
+
+        <a routerLink="/login" class="primary-button">
+          Log in
+        </a>
+
+      } @else {
+
+        <button
+          type="button"
+          class="primary-button"
+          (click)="loadLesson()">
+
+          Try again
+
+        </button>
+
+      }
+
+    </section>
+
+  } @else if (lesson(); as currentLesson) {
+
+    <header class="lesson-header">
+
+      <div class="lesson-meta">
+
+        <span class="category-label">
+          {{ currentLesson.category.replaceAll('-', ' ') | titlecase }}
+        </span>
+
+        <span class="difficulty-label">
+          {{ currentLesson.difficulty | titlecase }}
+        </span>
+
+      </div>
+
+      <h1>{{ currentLesson.title }}</h1>
+
+      @if (currentLesson.description) {
+
+        <p class="lesson-description">
+          {{ currentLesson.description }}
+        </p>
+
+      }
+
+    </header>
+
+    <div class="lesson-layout">
+
+      <main class="learning-area">
+
+        @if (totalSteps() === 0) {
+
+          <section class="state-card">
+
+            <h2>Learning steps are unavailable</h2>
+
+            <p>
+              This lesson does not have any learning steps yet.
+              Please choose another lesson.
+            </p>
+
+            <a routerLink="/lessons" class="primary-button">
+              Browse lessons
+            </a>
+
+          </section>
+
+        } @else {
+
+          <section
+            class="surface-card progress-card"
+            aria-labelledby="progress-title">
+
+            <div class="progress-heading">
+
+              <h2 id="progress-title">Your lesson progress</h2>
+
+              <span class="progress-percent">
+                {{ progressPercent() }}%
+              </span>
+
+            </div>
+
+            <progress
+              class="progress-bar"
+              [value]="completedSteps()"
+              [max]="totalSteps()"
+              aria-label="Lesson completion progress">
+
+            </progress>
+
+            <p class="progress-caption" aria-live="polite">
+              {{ completedSteps() }} of {{ totalSteps() }}
+              steps completed
+            </p>
+
+          </section>
+
+          @if (lessonCompleted()) {
+
+            <section
+              class="surface-card completion-card"
+              aria-labelledby="completion-title"
+              aria-live="polite">
+
+              <div class="completion-symbol" aria-hidden="true">
+                &#10003;
+              </div>
+
+              <h2 id="completion-title">Well done!</h2>
+
+              <p>
+                You have completed all {{ totalSteps() }}
+                learning steps.
+              </p>
+
+              <div class="completion-actions">
+
+                <button
+                  type="button"
+                  class="primary-button"
+                  (click)="repeatLesson()">
+
+                  Repeat lesson
+
+                </button>
+
+                <a
+                  routerLink="/lessons"
+                  class="secondary-button">
+
+                  Browse more lessons
+
+                </a>
+
+              </div>
+
+            </section>
+
+          } @else if (currentStep(); as step) {
+
+            <section
+              class="surface-card step-card"
+              aria-labelledby="step-title">
+
+              <div class="step-content"
+                   aria-live="polite">
+
+                <p class="step-counter">
+                  Step {{ currentStepNumber() }}
+                  of {{ totalSteps() }}
+                </p>
+
+                <div class="step-number" aria-hidden="true">
+                  {{ currentStepNumber() }}
+                </div>
+
+                <h2 id="step-title">{{ step.title }}</h2>
+
+                <p class="step-instruction">
+                  {{ step.instruction }}
+                </p>
+
+              </div>
+
+              <div class="step-navigation">
+
+                <button
+                  type="button"
+                  class="secondary-button"
+                  [disabled]="isFirstStep()"
+                  (click)="previousStep()">
+
+                  <span aria-hidden="true">&larr;</span>
+                  Previous
+
+                </button>
+
+                <button
+                  type="button"
+                  class="primary-button"
+                  (click)="nextStep()">
+
+                  {{ isLastStep() ? 'Finish lesson' : 'Next step' }}
+                  <span aria-hidden="true">&rarr;</span>
+
+                </button>
+
+              </div>
+
+            </section>
+
+          }
+
+        }
+
+      </main>
+
+      <aside class="lesson-sidebar">
+
+        <section
+          class="objectives-card"
+          aria-labelledby="objectives-title">
+
+          <h2 id="objectives-title">What you will learn</h2>
+
+          <p>{{ currentLesson.content }}</p>
+
+        </section>
+
+        <section class="surface-card overview-card">
+
+          <h2>Lesson overview</h2>
+
+          <dl class="lesson-information">
+
+            <div>
+              <dt>Difficulty</dt>
+              <dd>{{ currentLesson.difficulty | titlecase }}</dd>
+            </div>
+
+            <div>
+              <dt>Learning steps</dt>
+              <dd>{{ totalSteps() }}</dd>
+            </div>
+
+            <div>
+              <dt>Completed</dt>
+              <dd>{{ completedSteps() }} of {{ totalSteps() }}</dd>
+            </div>
+
+          </dl>
+
+          @if (totalSteps() > 0 && !lessonCompleted()) {
+
+            <button
+              type="button"
+              class="secondary-button repeat-button"
+              (click)="repeatLesson()">
+
+              Start from the beginning
+
+            </button>
+
+          }
+
+        </section>
+
+      </aside>
+
+    </div>
+
+  } @else {
+
+    <section class="surface-card state-card">
+
+      <h1>Lesson not found</h1>
+
+      <p>
+        This lesson is currently unavailable.
+      </p>
+
+      <a routerLink="/lessons" class="primary-button">
+        Browse available lessons
+      </a>
+
+    </section>
+
+  }
+
+</section>
